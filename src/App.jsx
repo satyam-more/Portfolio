@@ -4,8 +4,7 @@ import { Code2, Atom, Terminal,
   Github, Linkedin, Mail, Phone, MapPin,
   GraduationCap, Award
 } from 'lucide-react'
-import satyamPhoto from './assets/satyam_clean.png'
-// import satyamPhoto from './assets/satyam.png'  // old one with bg - don't delete
+// photo removed — using code-art design panel instead
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false)
@@ -131,7 +130,42 @@ export default function App() {
         </div>
 
         <div className="hero-right">
-          <img src={satyamPhoto} alt="Satyam More" className="hero-photo" />
+          <div className="hero-editor">
+            {/* title bar */}
+            <div className="editor-bar">
+              <span className="ed-dot ed-r" />
+              <span className="ed-dot ed-y" />
+              <span className="ed-dot ed-g" />
+              <span className="editor-filename">portfolio.py</span>
+            </div>
+            {/* code body */}
+            <div className="editor-body">
+              <div className="ed-line">
+                <span className="ed-ln">1</span>
+                <code><span className="ed-kw">def </span><span className="ed-fn">greet</span><span className="ed-pu">():</span></code>
+              </div>
+              <div className="ed-line">
+                <span className="ed-ln">2</span>
+                <code><span className="ed-var">  name  </span><span className="ed-op">= </span><span className="ed-str">"Satyam"</span></code>
+              </div>
+              <div className="ed-line">
+                <span className="ed-ln">3</span>
+                <code><span className="ed-var">  role  </span><span className="ed-op">= </span><span className="ed-str">"Developer"</span></code>
+              </div>
+              <div className="ed-line">
+                <span className="ed-ln">4</span>
+                <code><span className="ed-var">  stack </span><span className="ed-op">= </span><span className="ed-pu">[</span><span className="ed-str">"Python"</span><span className="ed-pu">, </span><span className="ed-str">"React"</span><span className="ed-pu">]</span></code>
+              </div>
+              <div className="ed-line">
+                <span className="ed-ln">5</span>
+                <code>&nbsp;</code>
+              </div>
+              <div className="ed-line ed-active">
+                <span className="ed-ln">6</span>
+                <code><span className="ed-kw">  return </span><span className="ed-var">name</span><span className="ed-cursor" /></code>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 

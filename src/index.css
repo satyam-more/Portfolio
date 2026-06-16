@@ -153,41 +153,121 @@ nav a.active::after, nav a:hover::after { width: 100%; }
   transform: translateY(-2px);
 }
 
-/* hero photo — transparent PNG floats freely */
+/* ─── HERO RIGHT ────────────────────────────────────────────── */
 .hero-right {
   position: relative;
-  display: flex; justify-content: center; align-items: flex-end;
-  /* Dark purple gradient — matches reference mockup exactly */
+  display: flex; justify-content: center; align-items: center;
   background: radial-gradient(ellipse 110% 90% at 65% 20%,
-              rgba(80, 30, 160, 0.75) 0%,
-              rgba(40, 12, 90, 0.65) 45%,
-              rgba(8, 8, 15, 1.0) 85%);
+              rgba(80, 30, 160, 0.55) 0%,
+              rgba(40, 12, 90, 0.45) 50%,
+              rgba(8, 8, 15, 1.0) 90%);
   border-radius: 18px;
   height: calc(100vh - 5.5rem);
   min-height: 550px;
-  overflow: visible;
+  overflow: hidden;
 }
 .hero-right::before {
   content: '';
   position: absolute; inset: 0; z-index: 0;
   border-radius: 18px;
-  overflow: hidden;
-  /* Square tile grid matching reference mockup — subtle purple lines */
   background-image:
-    linear-gradient(rgba(160, 100, 255, 0.18) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(160, 100, 255, 0.18) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(rgba(160, 100, 255, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(160, 100, 255, 0.10) 1px, transparent 1px);
+  background-size: 44px 44px;
   pointer-events: none;
 }
-/* Canvas fills the full panel */
-.hero-photo {
-  position: relative; z-index: 1;
-  height: 100%;
-  width: 100%;
-  max-height: none;
-  object-fit: contain;
-  object-position: center bottom;
-  display: block;
+
+/* ── Editor card ── */
+.hero-editor {
+  position: relative;
+  z-index: 1;
+  width: 320px;
+  background: rgba(10, 9, 24, 0.90);
+  border: 1px solid rgba(124, 58, 237, 0.28);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.50),
+    0 0 40px rgba(124, 58, 237, 0.10);
+  animation: editorFloat 5s ease-in-out infinite;
+  transition: box-shadow .35s ease;
+}
+.hero-editor:hover {
+  box-shadow:
+    0 28px 60px rgba(0, 0, 0, 0.55),
+    0 0 60px rgba(217, 70, 239, 0.16);
+}
+
+@keyframes editorFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-14px); }
+}
+
+/* title bar */
+.editor-bar {
+  display: flex; align-items: center; gap: 6px;
+  padding: .65rem 1rem;
+  background: rgba(18, 16, 36, 0.95);
+  border-bottom: 1px solid rgba(124, 58, 237, 0.15);
+}
+.ed-dot {
+  width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0;
+}
+.ed-r { background: #ff5f57; }
+.ed-y { background: #febc2e; }
+.ed-g { background: #28c840; }
+.editor-filename {
+  font-family: var(--mono); font-size: .72rem;
+  color: var(--muted); margin-left: 6px; letter-spacing: .04em;
+}
+
+/* code lines */
+.editor-body {
+  padding: .8rem 0 1rem;
+  display: flex; flex-direction: column;
+}
+.ed-line {
+  display: flex; align-items: center;
+  padding: .22rem 1rem;
+  font-family: var(--mono); font-size: .8rem; line-height: 1.7;
+}
+.ed-line code {
+  font-family: var(--mono);
+  font-size: inherit;
+  white-space: pre;
+}
+.ed-active { background: rgba(124, 58, 237, 0.10); }
+
+/* line numbers */
+.ed-ln {
+  display: inline-block; min-width: 18px;
+  color: rgba(100, 100, 130, 0.45);
+  font-size: .68rem; text-align: right;
+  margin-right: 1.2rem; user-select: none; flex-shrink: 0;
+}
+
+/* syntax tokens */
+.ed-kw   { color: #c792ea; }
+.ed-fn   { color: #82aaff; }
+.ed-var  { color: #eeffff; }
+.ed-str  { color: #c3e88d; }
+.ed-op   { color: var(--pink); }
+.ed-pu   { color: #89ddff; }
+
+/* blinking cursor */
+.ed-cursor {
+  display: inline-block;
+  width: 2px; height: .9em;
+  background: var(--pink);
+  border-radius: 1px;
+  margin-left: 1px;
+  vertical-align: middle;
+  animation: edBlink 1.1s step-end infinite;
+}
+@keyframes edBlink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
 }
 
 /* ─── CONTENT WRAPPER ──────────────────────────────────────── */
