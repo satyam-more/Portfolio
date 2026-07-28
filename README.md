@@ -33,7 +33,9 @@ If you want to run this on your computer:
 
 - **About Me** - Information about who I am
 - **Skills** - Technologies I know (Python, React, Flask, MySQL, etc.)
-- **Projects** - My projects with links to GitHub
+- **Projects**:
+  - **Smart Finance Manager** — ML-powered personal finance manager (React 19, Flask, Scikit-Learn, MySQL)
+  - **Fashion-Hub** — Full-stack e-commerce application (React, Node.js, REST API, SQL)
 - **Education** - My college and studies
 - **Certifications** - Courses I completed
 - **Contact** - How to reach me

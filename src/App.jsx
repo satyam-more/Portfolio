@@ -78,6 +78,15 @@ export default function App() {
 
   const projects = [
     {
+      file: 'finance_model.py',
+      code: `@app.route('/api/predict', methods=['POST'])\ndef predict_feasibility():\n    data = request.get_json()\n    pred = model.predict(X_new)\n    return jsonify({'feasibility': pred})`,
+      bars: [45, 70, 85, 60, 92, 78],
+      title: 'Smart Finance Manager',
+      desc: 'Full-stack personal finance app with ML goal feasibility prediction (Decision Tree Regressor), financial metrics calculation (DTI, Savings Rate), and portfolio allocation recommendations.',
+      tags: ['React 19', 'Flask', 'Scikit-Learn', 'MySQL', 'Pandas'],
+      href: 'https://github.com/satyam-more/Smart-Finance-Manager',
+    },
+    {
       file: 'fashion-hub-server.js',
       code: `router.get('/products',\nasync (req, res) => {\n  const p = await db.get();\n  res.json(p);\n});`,
       bars: [40, 65, 85, 50, 72, 58],
