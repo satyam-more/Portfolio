@@ -2,6 +2,11 @@ import { ArrowDown, ArrowUpRight, ArrowRight, Github, Linkedin, Mail, Terminal, 
 import { useEffect, useState } from 'react'
 
 const email = 'satyammore06@gmail.com'
+
+function gmailCompose(subject = 'Project inquiry') {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: email, su: subject })
+  return 'https://mail.google.com/mail/?' + params.toString()
+}
 const github = 'https://github.com/satyam-more'
 const linkedin = 'https://www.linkedin.com/in/satyam-more-2a084b332/'
 const projects = [
@@ -30,6 +35,35 @@ function External({ href, children, className = '' }) {
 function Chapter({ number, label, title, description }) {
   return <div className="chapter-heading"><div className="chapter-marker"><span>{number}</span><span className="marker-line" /><span>{label}</span></div><h2>{title}</h2>{description && <p>{description}</p>}</div>
 }
+function useStoryMotion() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const targets = Array.from(document.querySelectorAll(
+      '.chapter-heading, .journey-quote, .timeline article, .project-visual, .project-copy, .service-card, .process-grid > div, .toolkit-grid > article, .work-footer, .learning-note, .contact-inner'
+    ))
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.dataset.motion = 'visible'
+        observer.unobserve(entry.target)
+      }
+    }, { threshold: 0.06, rootMargin: '0px 0px -4% 0px' })
+    targets.forEach(target => {
+      const rect = target.getBoundingClientRect()
+      if (rect.top >= window.innerHeight) {
+        target.dataset.motion = 'pending'
+        observer.observe(target)
+      } else {
+        target.dataset.motion = 'visible'
+      }
+    })
+    return () => {
+      observer.disconnect()
+      targets.forEach(target => delete target.dataset.motion)
+    }
+  }, [])
+}
+
 function ReadingProgress() {
   const [progress, setProgress] = useState(0)
   useEffect(() => {
@@ -58,7 +92,7 @@ function ProjectVisual({ project }) {
     <div className="visual-header"><span><Icon size={17} /> {project.title}</span><span className="visual-index">FIG. {project.number}</span></div>
     <div className="visual-content">
       {project.theme === 'pilot' && <div className="mock-terminal"><div className="mock-window"><i /><i /><i /><span>diagnostics / session</span></div><div className="mock-terminal-body"><p className="terminal-prompt">&gt; Why is my computer slow?</p><p className="terminal-response"><span>✓</span> Inspect CPU and memory</p><p className="terminal-response"><span>✓</span> Review background processes</p><div className="mock-approval"><LockKeyhole size={14} /> Changes require approval</div></div></div>}
-      {project.theme === 'stream' && <div className="mock-dashboard"><div className="mock-metrics"><div><span>TEMPERATURE</span><strong>42.8°</strong></div><div><span>VIBRATION</span><strong>0.04g</strong></div></div><div className="mock-chart"><svg viewBox="0 0 280 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 76L20 61L40 70L60 42L80 52L100 22L120 35L140 28L160 52L180 39L200 48L220 17L240 30L260 14L280 22" fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" /></svg></div><p className="mock-caption"><span className="signal" /> Simulated telemetry</p></div>}
+      {project.theme === 'stream' && <div className="mock-dashboard"><div className="mock-metrics"><div><span>TEMPERATURE</span><strong>42.8°</strong></div><div><span>VIBRATION</span><strong>0.04g</strong></div></div><div className="mock-chart"><svg viewBox="0 0 280 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 76L20 61L40 70L60 42L80 52L100 22L120 35L140 28L160 52L180 39L200 48L220 17L240 30L260 14L280 22" fill="none" stroke="currentColor" strokeWidth="2.5" vectorEffect="non-scaling-stroke" pathLength="1" /></svg></div><p className="mock-caption"><span className="signal" /> Simulated telemetry</p></div>}
       {project.theme === 'fashion' && <div className="mock-store"><div className="store-nav"><b>FH.</b><span>COLLECTION</span><ShoppingBag size={15} /></div><div className="store-grid">{['Everyday', 'Essentials', 'New arrivals'].map((name, i) => <div className="store-item" key={name}><div className={'garment garment-' + i}><svg viewBox="0 0 80 80" aria-hidden="true"><path d="M28 12L16 17L5 30L17 42L25 35V70H55V35L63 42L75 30L64 17L52 12C50 22 30 22 28 12Z" fill="currentColor" /></svg></div><span>{name}</span></div>)}</div></div>}
       {project.theme === 'finance' && <div className="mock-finance"><div className="finance-ring"><div><span>GOAL</span><strong>72%</strong></div></div><div className="finance-detail"><span>GOAL PLANNING</span><b>Make a plan.</b><div className="mock-meter"><i /></div><small>Illustrative progress</small></div></div>}
       {project.theme === 'crm' && <div className="mock-crm"><div className="mock-phone"><div className="phone-notch" /><p>Clients</p>{['Client records', 'Policy renewals', 'Reminders'].map(s => <div className="phone-row" key={s}><CheckCircle2 size={14} /><span>{s}</span></div>)}</div><div className="crm-caption"><LockKeyhole size={24} /><b>Organized.<br />Accessible.</b><small>Private project overview</small></div></div>}
@@ -69,17 +103,18 @@ function ProjectVisual({ project }) {
 function ProjectStory({ project, index }) {
   return <article className={'project-story ' + (index % 2 ? 'reverse' : '')}>
     <ProjectVisual project={project} />
-    <div className="project-copy"><p className="kicker"><span>{project.number} /</span> {project.category}</p><h3>{project.title}</h3><h4>{project.question}</h4><p className="project-description">{project.description}</p><div className="feature-list">{project.features.map(f => <span key={f}><CheckCircle2 size={15} />{f}</span>)}</div><div className="tags">{project.stack.map(t => <span key={t}>{t}</span>)}</div><div className="project-links">{project.slug ? <External href={github + '/' + project.slug} className="text-link"><Github size={17} /> View source <ArrowUpRight size={16} /></External> : <a className="text-link" href={'mailto:' + email + '?subject=Agent%20CRM%20inquiry'}><LockKeyhole size={16} /> Request an overview <ArrowUpRight size={16} /></a>}{project.demo && <External href={project.demo} className="text-link">Open demo <ArrowUpRight size={16} /></External>}</div></div>
+    <div className="project-copy"><p className="kicker"><span>{project.number} /</span> {project.category}</p><h3>{project.title}</h3><h4>{project.question}</h4><p className="project-description">{project.description}</p><div className="feature-list">{project.features.map(f => <span key={f}><CheckCircle2 size={15} />{f}</span>)}</div><div className="tags">{project.stack.map(t => <span key={t}>{t}</span>)}</div><div className="project-links">{project.slug ? <External href={github + '/' + project.slug} className="text-link"><Github size={17} /> View source <ArrowUpRight size={16} /></External> : <External className="text-link" href={gmailCompose('Agent CRM inquiry')}><LockKeyhole size={16} /> Request an overview <ArrowUpRight size={16} /></External>}{project.demo && <External href={project.demo} className="text-link">Open demo <ArrowUpRight size={16} /></External>}</div></div>
   </article>
 }
 export default function App() {
+  useStoryMotion()
   return <div className="site">
     <ReadingProgress />
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="nav-wrap"><div className="nav-inner"><a className="brand" href="#top" aria-label="Satyam More home"><span className="brand-mark">s<span>.</span></span><span>Satyam More<small>SOFTWARE DEVELOPER</small></span></a><nav aria-label="Main navigation">{nav.map(([href, name]) => <a key={href} href={href}>{name}</a>)}</nav><a className="nav-cta" href="#contact">Let's talk <ArrowUpRight size={16} /></a></div></header>
     <main id="main">
       <section className="hero shell" id="top">
-        <div className="hero-copy"><div className="availability"><span className="signal" /> OPEN TO PROJECT INQUIRIES <span className="availability-divider" /> INDIA</div><p className="hero-intro">Hi, I'm Satyam More.</p><h1>Ideas are easy.<br />Building is <em>the story.</em></h1><p className="hero-description">I'm a backend-focused developer turning complex problems into useful software — from the API underneath to the experience people actually use.</p><div className="hero-actions"><a className="button" href="#work">Explore my work <ArrowDown size={18} /></a><a className="button secondary" href="#contact">Start a conversation <ArrowUpRight size={18} /></a></div><div className="hero-tech"><span>PYTHON</span><span>FASTAPI</span><span>REACT</span><span>AI SYSTEMS</span></div></div>
+        <div className="hero-copy"><div className="availability"><span className="signal" /> OPEN TO PROJECT INQUIRIES <span className="availability-divider" /> INDIA</div><p className="hero-intro">Hi, I'm Satyam More.</p><h1>Ideas are easy.<br />Building is <em>the story.</em></h1><p className="hero-description">I'm a backend-focused developer turning complex problems into useful software — from the API underneath to the experience people actually use.</p><div className="hero-actions"><a className="button" href="#work">Explore my work <ArrowDown size={18} /></a><External className="button secondary" href={gmailCompose()}>Start a conversation <ArrowUpRight size={18} /></External></div><div className="hero-tech"><span>PYTHON</span><span>FASTAPI</span><span>REACT</span><span>AI SYSTEMS</span></div></div>
         <HeroArt />
       </section>
       <div className="scroll-cue shell"><span>THE STORY STARTS HERE</span><a href="#journey" aria-label="Scroll to my story"><ArrowDown size={20} /></a><span>SCROLL TO EXPLORE</span></div>
@@ -111,7 +146,7 @@ export default function App() {
         <p className="learning-note">Continuous learning: IBM AI Fundamentals · Power BI bootcamp · Python full-stack training.</p>
       </section>
 
-      <section className="contact shell" id="contact"><div className="contact-inner"><div className="chapter-marker"><span>05</span><span className="marker-line" /><span>THE NEXT CHAPTER</span></div><h2>What are we<br />building <em>next?</em></h2><p>Tell me about your idea, the problem you want to solve and the outcome you're looking for. Let's see what we can build together.</p><a className="button contact-button" href={'mailto:' + email}><Mail size={19} /> Start a conversation <ArrowUpRight size={18} /></a><a className="contact-email" href={'mailto:' + email}>{email}</a><div className="contact-social"><External href={github}><Github size={18} /> GitHub <ArrowUpRight size={14} /></External><External href={linkedin}><Linkedin size={18} /> LinkedIn <ArrowUpRight size={14} /></External></div></div></section>
+      <section className="contact shell" id="contact"><div className="contact-inner"><div className="chapter-marker"><span>05</span><span className="marker-line" /><span>THE NEXT CHAPTER</span></div><h2>What are we<br />building <em>next?</em></h2><p>Tell me about your idea, the problem you want to solve and the outcome you're looking for. Let's see what we can build together.</p><External className="button contact-button" href={gmailCompose()}><Mail size={19} /> Start a conversation <ArrowUpRight size={18} /></External><External className="contact-email" href={gmailCompose()}>{email}</External><div className="contact-social"><External href={github}><Github size={18} /> GitHub <ArrowUpRight size={14} /></External><External href={linkedin}><Linkedin size={18} /> LinkedIn <ArrowUpRight size={14} /></External></div></div></section>
     </main>
     <footer className="shell"><span>© {new Date().getFullYear()} Satyam More</span><span>Designed around a story. Built with code.</span><a href="#top">Back to top ↑</a></footer>
   </div>
